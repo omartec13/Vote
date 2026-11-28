@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -214,7 +213,7 @@
             <h2>Choose the Best Website</h2>
             <p class="subtitle">Vote for your favorite website!</p>
 
-            <form action="#" method="POST">
+            <form id="voteForm">
 
                 <label for="voterName">Your Name</label>
 
@@ -242,7 +241,7 @@
 
                 </select>
 
-                <button type="submit">Submit Vote</button>
+                <button type="submit" id="submitBtn">Submit Vote</button>
 
             </form>
 
@@ -257,64 +256,33 @@
     <footer>
         <p>ICT Competition © 2026 | Delta Schools</p>
     </footer>
-<script>
-  <script>
-const BOT_TOKEN = "9085129207:AAEZd3iuipJbHfP0LP-OQYnk7FFjqEOhn-A";
-const CHAT_ID = "5275777970";
 
-document.querySelector("form").addEventListener("submit", async function(e) {
-    e.preventDefault();
+    <script>
+        const BOT_TOKEN = "9085129207:AAEZd3iuipJbHfP0LP-OQYnk7FFjqEOhn-A";
+        const CHAT_ID = "5275777970";
 
-    const voterName = document.getElementById("voterName").value.trim();
-    const candidate = document.getElementById("candidate").value;
+        const voteForm = document.getElementById("voteForm");
+        const submitBtn = document.getElementById("submitBtn");
 
-    if (!voterName || !candidate) {
-        alert("Please enter your name and select your favorite website.");
-        return;
-    }
+        voteForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
 
-    const message =
+            const voterName = document.getElementById("voterName").value.trim();
+            const candidate = document.getElementById("candidate").value;
+
+            if (!voterName || !candidate) {
+                alert("Please enter your name and choose a website.");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+
+            const message =
 `🏆 ICT Competition - Delta Schools
 
 👤 Name: ${voterName}
 🌐 Best Website: ${candidate}`;
 
-    const button = this.querySelector("button[type='submit']");
-    const originalText = button.textContent;
-    button.disabled = true;
-    button.textContent = "Submitting...";
-
-    try {
-        const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: message
-            })
-        });
-
-        const result = await response.json();
-        if (!result.ok) {
-            throw new Error(result.description || "Telegram API Error");
-        }
-
-        alert("Your vote has been submitted successfully!");
-        this.reset();
-
-    } catch (error) {
-        alert("Failed to send vote. Please try again.");
-        console.error(error);
-
-    } finally {
-        button.disabled = false;
-        button.textContent = originalText;
-    }
-});
-</script>
-
-</script>
-</body>
-</html>
+            try {
+                const response = await fetch(`
